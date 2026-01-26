@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "name": "aquaRural",
+    "name": "agn_back",
     "builds": [
       {
         "src": "app.js",        
