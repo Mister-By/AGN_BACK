@@ -6,7 +6,7 @@ class EtudiantModel
     }
     async getAll()
     {
-        const [rows] = await this.db.query(`select e.*, i.numins,i.codecl,i.acces,i.valid, c.* 
+        const [rows] = await this.db.query(`select e.*, i.numins,i.codecl,i.acces,i.valid,i.dateins, c.* 
             from etudiants as e join inscriptions as i join classes as c on e.matriculeEt=i.matriculeEt and i.codecl=c.codecl
             ORDER BY i.matriculeEt desc`
         );

@@ -85,13 +85,15 @@ CREATE TABLE periodes(
 );
 
 CREATE TABLE evaluer(
+   ideval INT AUTO_INCREMENT,
    matriculeEns INT,
    codeMat INT,
    numIns INT,
    codeper INT,
    dateEv VARCHAR(50),
    note DECIMAL(15,2),
-   PRIMARY KEY(matriculeEns, codeMat, numIns, codeper),
+   lib VARCHAR(20),
+   PRIMARY KEY(ideval,matriculeEns, codeMat, numIns, codeper),
    FOREIGN KEY(matriculeEns) REFERENCES enseignants(matriculeEns),
    FOREIGN KEY(codeMat) REFERENCES Matieres(codeMat),
    FOREIGN KEY(numIns) REFERENCES inscriptions(numIns),

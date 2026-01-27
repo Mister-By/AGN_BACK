@@ -18,6 +18,8 @@ const { uploadPhotoEt } = require('../configs/storage');
 const { UserModel } = require('../models/userModel');
 const { NoteModel } = require('../models/noteModele');
 const { NoteController } = require('../controllers/noteController');
+const {EditionController} = require('../controllers/editionController');
+const { EditionModel } = require('../models/etidionModel');
 
 const router = express.Router();
 
@@ -42,6 +44,9 @@ const etudiantController = new EtudiantController(etudiantModel);
 
 const noteModel = new NoteModel(db);
 const noteController = new NoteController(noteModel);
+
+const editionModel = new EditionModel(db);
+const editionController = new EditionController(editionModel);
 
 
 router.get('/checkconnect', userController.checkConnect.bind(userController))
@@ -136,6 +141,13 @@ router.post(
   noteController.addOrUpdate.bind(noteController)
 );
 
+router.post(
+  "/saisie/note/m",
+  auth,
+  handleRole(["admins", "enseignants"]),
+  noteController.Update.bind(noteController)
+);
+
 // supprimer une note
 router.post(
   "/saisie/note/del",
@@ -144,5 +156,33 @@ router.post(
   noteController.deleteOne.bind(noteController)
 );
 
+//-----------------editions------------------------------------
+
+// routes/edition.route.js
+router.get(
+  "/editions/u",
+  auth,
+  handleRole(["admins", "enseignants"]),
+  editionController.getInscriptions.bind(editionController)
+);
+
+
+router.get(
+  "/editions/d",
+  auth,
+  handleRole(["admins", "enseignants"]),
+  editionController.getEvaluations.bind(editionController)
+);
+
+router.post("/export-notes", auth,
+  handleRole(["admins", "enseignants"]),
+   editionController.exportNotes.bind(editionController)
+);
+
+
+router.post("/print/inscriptions", auth,
+  handleRole(["admins", "enseignants"]),
+   editionController.printInscriptions.bind(editionController)
+);
 
 module.exports  = router;
