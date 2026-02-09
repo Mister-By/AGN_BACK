@@ -152,6 +152,8 @@ class PeriodeController
     async delOnePeriode(req, res)
     {
         const {codeper} = req.params;
+        console.log("req recu");
+        
         try 
         {
             if(!codeper)
